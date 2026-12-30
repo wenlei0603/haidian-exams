@@ -18,7 +18,7 @@ nav>*{font-size:14px;padding:6px 9px}button:enabled{cursor:pointer}button:disabl
 </style><main><small>北京 · 海淀　 /　2024 秋入学　 /　核查截至 2026.12.30</small>
 <h1>2027 届高中考试档案</h1><small>人大附中 · 北京一零一中　个人整理，非校方发布。考试安排以学校通知为准。</small>
 <p>“区级待核”标出合格考窗口或考核要求。“选报安排”仅适用于相应考生。区校历只标考试窗口。学校名来自卷名或目录，未取得完整参考名单。统练按学校、学科和编号分别归档，跨科同场、联考、同阅和合排均需另证。</p>
-<p><a href="october-physics.html">高三物理统练四自解</a>　<a href="january-solutions.html">高二上期末数理自解稿</a>　<a href="tracking.csv">全科跟进表</a>　<a href="history.html">2024 至 2026 届卷首回溯</a>　<a href="catalog_leads.csv">目录候选（未核届别）</a>　<a href="rounds.csv">按场汇总</a>　<a href="timeline.csv">分科明细</a>　<a href="comparisons.csv">跨校与区卷对照</a>　<a href="sources.csv">逐条证据</a>　<a href="date_gaps.csv">有卷待补日期</a>　<a href="series.csv">统练编号与缺口</a>　<a href="needs.csv">线下缺口</a>　<a href="qualification.csv">合格考分科日程</a>　<a href="listening.csv">高考英语听说分场</a>　<a href="rank_bands.csv">期中五分段（待核）</a>　<a href="grade_map.csv">期中赋分（待核）</a></p><p>“附卷答案题号齐全”只覆盖附加题，仍需补主卷及其答案。“含样题”表示至少一份卷面或评分材料标为样题，不能据此认定学校用卷。“待查”包含尚未确定是否开考的检索位。“答案题号齐全”表示至少一份材料覆盖全部题号，未逐题验算或核对校方定稿。“答案版本待核”表示有答案但卷别存疑。教师版和题名标答案仅作线索。卷面到日包括卷首转录，实际施考日仍需校方核实。按分科日期或窗口起始时间排序，仅到月的排在该月前面，两者均缺的列在学期末。</p>
+<p><a href="101-math.html">一零一中数学自解与补证</a>　<a href="october-physics.html">高三物理统练四自解</a>　<a href="january-solutions.html">高二上期末数理自解稿</a>　<a href="tracking.csv">全科跟进表</a>　<a href="history.html">2024 至 2026 届卷首回溯</a>　<a href="catalog_leads.csv">目录候选（未核届别）</a>　<a href="rounds.csv">按场汇总</a>　<a href="timeline.csv">分科明细</a>　<a href="comparisons.csv">跨校与区卷对照</a>　<a href="sources.csv">逐条证据</a>　<a href="date_gaps.csv">有卷待补日期</a>　<a href="series.csv">统练编号与缺口</a>　<a href="needs.csv">线下缺口</a>　<a href="qualification.csv">合格考分科日程</a>　<a href="listening.csv">高考英语听说分场</a>　<a href="rank_bands.csv">期中五分段（待核）</a>　<a href="grade_map.csv">期中赋分（待核）</a></p><p>“附卷答案题号齐全”只覆盖附加题，仍需补主卷及其答案。“含样题”表示至少一份卷面或评分材料标为样题，不能据此认定学校用卷。“待查”包含尚未确定是否开考的检索位。“答案题号齐全”表示至少一份材料覆盖全部题号，未逐题验算或核对校方定稿。“答案版本待核”表示有答案但卷别存疑。教师版和题名标答案仅作线索。卷面到日包括卷首转录，实际施考日仍需校方核实。按分科日期或窗口起始时间排序，仅到月的排在该月前面，两者均缺的列在学期末。</p>
 <section id="filters"></section><div class="wrap"><table><thead><tr><th>学期 / 范围</th><th>轮次 / 科目</th><th>分科日期线索</th><th>日程窗口</th><th>卷源</th><th>答案</th><th>证据与限制</th></tr></thead><tbody></tbody></table></div>
 </main><script>
 // Some IMEs fire a final input with the same value after compositionend.
@@ -131,7 +131,19 @@ function render(){
 }
 const januaryArticle = document.querySelector('a[href^="january-solutions."]').href;
 const octoberArticle = document.querySelector('a[href^="october-physics."]').href;
+const mathArticle = document.querySelector('a[href^="101-math."]').href;
+const mathSections = new Map([
+ ['27-4-一零一中-期中','midterm'],
+ ['27-5-一零一中-统练一·数学','practice'],
+ ['27-5-一零一中-12月阶段性诊断','december']
+]);
 function addSolution(cell, row){
+ const section=mathSections.get(row[0]);
+ if(row[4]==='数学' && section){
+   const a=add(cell,'a',section==='december'?'查看自解':'查看补证');
+   a.href=mathArticle+'#'+section;
+   return;
+ }
  if(row[0]==='27-5-一零一中-统练四·物理'){
    const a=add(cell,'a','查看自解');
    a.href=octoberArticle;
