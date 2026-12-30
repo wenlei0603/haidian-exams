@@ -21,6 +21,19 @@ nav>*{font-size:14px;padding:6px 9px}button:enabled{cursor:pointer}button:disabl
 <p><a href="october-physics.html">高三物理统练四自解</a>　<a href="january-solutions.html">高二上期末数理自解稿</a>　<a href="tracking.csv">全科跟进表</a>　<a href="history.html">2024 至 2026 届卷首回溯</a>　<a href="catalog_leads.csv">目录候选（未核届别）</a>　<a href="rounds.csv">按场汇总</a>　<a href="timeline.csv">分科明细</a>　<a href="comparisons.csv">跨校与区卷对照</a>　<a href="sources.csv">逐条证据</a>　<a href="date_gaps.csv">有卷待补日期</a>　<a href="series.csv">统练编号与缺口</a>　<a href="needs.csv">线下缺口</a>　<a href="qualification.csv">合格考分科日程</a>　<a href="listening.csv">高考英语听说分场</a>　<a href="rank_bands.csv">期中五分段（待核）</a>　<a href="grade_map.csv">期中赋分（待核）</a></p><p>“仅附加题”仍缺主卷。“含样题”表示至少一份卷面或评分材料标为样题，不能据此认定学校用卷。“待查”包含尚未确定是否开考的检索位。“答案题号齐全”表示至少一份材料覆盖全部题号，未逐题验算或核对校方定稿。“答案版本待核”表示有答案但卷别存疑。教师版和题名标答案仅作线索。卷面到日包括卷首转录，实际施考日仍需校方核实。按分科日期或窗口起始时间排序，仅到月的排在该月前面，两者均缺的列在学期末。</p>
 <section id="filters"></section><div class="wrap"><table><thead><tr><th>学期 / 范围</th><th>轮次 / 科目</th><th>分科日期线索</th><th>日程窗口</th><th>卷源</th><th>答案</th><th>证据与限制</th></tr></thead><tbody></tbody></table></div>
 </main><script>
+// Some IMEs fire a final input with the same value after compositionend.
+function bindSearch(input, render) {
+  let committed = input.value;
+  function update() {
+    if (input.value === committed) return;
+    committed = input.value;
+    render();
+  }
+  input.oninput = event => { if (!event.isComposing) update(); };
+  input.oncompositionend = update;
+  return () => { input.value = committed = ''; };
+}
+
 // Both archives are self-contained so they can be opened from disk.
 function createPager(table, draw) {
   const panel = table.parentNode;
@@ -74,8 +87,8 @@ for(const label of new Set(Object.values(tasks).flatMap(t=>t.split(' '))))task.a
 task.onchange=render;
 const mode=add(bar,'select');mode.ariaLabel='逐题对照';
 mode.add(new Option('全部卷目',''));mode.add(new Option('有逐题对照','linked'));mode.onchange=render;
-const q=add(bar,'input');q.placeholder='搜学校、日期、题目特征';q.type='search';q.ariaLabel='关键词';q.oninput=e=>{if(!e.isComposing)render()};q.oncompositionend=render;
-add(bar,'button','重置并显示全部').onclick=()=>{filters.forEach(([e])=>e.value='');task.value='';mode.value='';q.value='';render()};
+const q=add(bar,'input');q.placeholder='搜学校、日期、题目特征';q.type='search';q.ariaLabel='关键词';const clearSearch=bindSearch(q,render);
+add(bar,'button','重置并显示全部').onclick=()=>{filters.forEach(([e])=>e.value='');task.value='';mode.value='';clearSearch();render()};
 const total=add(bar,'span');total.id='total';total.setAttribute('aria-live','polite');
 function link(e,u,t){if(!/^https?:/.test(u))return;const a=add(e,'a',t+' ');a.href=u;a.target='_blank';a.rel='noopener noreferrer'}
 function matches(r){return questions[r[0]+'|'+r[4]]||[]}
@@ -84,6 +97,9 @@ function showQuestions(cell,items){
  const box=add(cell,'details');
  const ids=new Set(items.map(item=>item[0]));
  add(box,'summary','逐题对照 · '+ids.size+' 题 / '+items.length+' 条出处');
+ box.addEventListener('toggle',()=>fillQuestions(box,items),{once:true});
+}
+function fillQuestions(box,items){
  add(box,'small','仅列已匹配题目。参考选项来自汇编，校方评分待核。');
  let last;
  for(const [id,title,paper,book,page,num,key,answer] of items){

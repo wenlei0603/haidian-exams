@@ -450,6 +450,19 @@ nav>*{font-size:14px;padding:6px 9px}button:enabled{cursor:pointer}button:disabl
 <tr><td>2024</td><td>高三下</td><td>人大附中</td><td>英语</td><td>考前适应性训练</td><td>2024-05</td><td>100</td><td>90</td><td>8页，知识运用30分</td><td><a href="https://www.jingtiyou.cn/doc/27535/" title="2024北京人大附中高三三模英语.pdf">27535</a></td></tr>
 <tr><td>2024</td><td>高三下</td><td>人大附中</td><td>语文</td><td>热身练习</td><td>—</td><td>—</td><td>—</td><td>转载卷首，第一大题7小题18分，材料涉及遗传病</td><td><a href="https://www.jingtiyou.cn/doc/27544/" title="2024北京人大附中高三考前热身语文.pdf">27544</a> <a href="https://www.jingtiyou.cn/doc/27545/" title="2024北京人大附中高三考前热身语文（教师版）.pdf">27545</a></td></tr></tbody></table></template>
 <script>
+// Some IMEs fire a final input with the same value after compositionend.
+function bindSearch(input, render) {
+  let committed = input.value;
+  function update() {
+    if (input.value === committed) return;
+    committed = input.value;
+    render();
+  }
+  input.oninput = event => { if (!event.isComposing) update(); };
+  input.oncompositionend = update;
+  return () => { input.value = committed = ''; };
+}
+
 // Both archives are self-contained so they can be opened from disk.
 function createPager(table, draw) {
   const panel = table.parentNode;
@@ -511,11 +524,10 @@ function show(){
   document.querySelector('output').value = results.length+' 份卷首 · '+links+' 条卷首来源'
   paginate(results)
 }
-input.oninput = e=>{if(!e.isComposing)show()}
-input.oncompositionend = show
+const clearSearch = bindSearch(input,show)
 document.querySelector('button').onclick = ()=>{
   for(const s of filters) s.value=''
-  input.value=''
+  clearSearch()
   show()
 }
 show()
