@@ -185,7 +185,7 @@ function showPages(cell,[url,pages,answers,note,restart,lastLabel,choices],row){
      if(poem && i===24)add(line,'small','自解 D。两首诗都写客居异乡时的思归之情，属羁旅诗。');
      if(poem && i===25)add(line,'small','自解 D。杜诗中“万重心事”“客愁长”直写愁绪，不宜概括为清新质朴。');
      if(solved){
-       const label=solved[i]?'自解 '+solved[i]:'分问自解';
+       const label=solved[i]==='?'?'选项待核':solved[i]?'自解 '+solved[i]:'分问自解';
        add(line,'a',label).href=chemistryArticle+drill[0]+'-'+(i+1);
      }
      if(district){
@@ -349,6 +349,8 @@ const reviewSections = new Map([
 const rdfPhysics = document.querySelector('a[href^="rdf-physics."]').href;
 const chemistryArticle = document.querySelector('a[href^="chemistry-drills."]').href;
 const chemistryDrills = new Map([
+ ['27-3-一零一中-统练三·化学',['#dec24','统练三 17 题自解','BDBDABCDAACDBC']],
+ ['27-4-一零一中-统练二·化学',['#may','统练二 17 题解析（第8题待核）','DBBDCBD?DBCDDD']],
  ['27-3-人大附中-反应热练习·化学',['#heat','反应热与速率 11 题自解','DBBCCDCD']],
  ['27-3-人大附中-练习二·化学',['#cell','练习二 16 题自解','DADCCDDDBCDB']],
  ['27-2-人大附中-4月月考',['#timed','限时练习前10题自解']],
