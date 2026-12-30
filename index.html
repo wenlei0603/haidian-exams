@@ -125,7 +125,7 @@ function showPreview(cell,[url,counts,note,title,links]){
    });
  },{once:true});
 }
-function showPages(cell,[url,pages,answers,note,restart,lastLabel]){
+function showPages(cell,[url,pages,answers,note,restart,lastLabel],row){
  const box=add(cell,'details');
  box.className='pdf-pages';
  const found=pages.filter(Boolean).length;
@@ -145,6 +145,12 @@ function showPages(cell,[url,pages,answers,note,restart,lastLabel]){
      const answer=extra?'答案第'+(i+1)+'题 · ':'答案';
      if(answers[i])link(line,url+'#page='+answers[i],answer+'第'+answers[i]+'页');
      else if(answers.length)add(line,'span','答案待补');
+     if(row[4]==='数学' && row[0]==='27-4-人大附中-期中'){
+       const uncertain=[6,15,17,19,21,22,24,25].includes(i+1);
+       add(line,'a',uncertain?'条件核对 · 待补原图':'自解').href=rdfMidterm+'#q'+(i+1);
+     }else if(row[4]==='数学' && row[0]==='27-4-一零一中-期中' && i+1===20){
+       add(line,'a','第3问补证 · 自解').href=mathArticle+'#midterm';
+     }
    });
  },{once:true});
 }
@@ -444,7 +450,7 @@ function drawRows(results){
    const cell=td();
    add(cell,'b',labels.join(' · '));
    if(scan)showScan(cell,scan);
-   if(pages)showPages(cell,pages);
+   if(pages)showPages(cell,pages,r);
    if(preview)showPreview(cell,preview);
    showQuestions(cell,items);
    const det=add(cell,'details');
