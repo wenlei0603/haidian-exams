@@ -9,13 +9,17 @@ div{overflow:auto;max-height:68vh;margin-top:1em}table{border-spacing:0;backgrou
 td,th{padding:9px;text-align:left;border-bottom:1px solid #dae2e7;white-space:nowrap}
 th{position:sticky;top:0;background:#173d49;color:white}td:nth-child(n+9){white-space:normal;min-width:9em}
 td:nth-child(9){min-width:18em}tr:hover{background:#edf6f6}output{font-weight:bold}
+nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0}
+nav>*{font-size:14px;padding:6px 9px}button:enabled{cursor:pointer}button:disabled{cursor:default}
+@media(max-width:500px){nav{gap:4px}nav>*{padding:6px 4px;font-size:13px}}
 </style>
 <a href="index.html">返回 2027 届跟进表</a>　<a href="history_windows.csv">高一高二九科期中期末缺口</a>　<a href="history_series.csv">月考、统练等跨学期编号</a>　<a href="history_questions.csv">11525 卷逐题答案与题源</a>　<a href="historical.csv">逐条来源</a>　<a href="catalog_leads.csv">待核目录</a>
 <h1>人大附中与一零一中 · 2024 至 2026 届卷首回溯</h1><small>人大附中 · 北京一零一中　个人整理，非校方发布。考试安排以学校通知为准。</small>
 <p>按届别、学期、学校、科目、轮次及卷别归并。校内期中、期末标注的合格考或等级考表示卷别，市级考试另查。日期取自公开卷首或转载排版，部分年份按届别和月份推算，未核实考。空缺以 — 标示。来源编号可打开原页面，悬停查看目录题名。日期冲突时各来源编号后分别标出卷面日期。除另标逐题核对的卷外，仅核卷首，答案和全卷完整性待核。多来源合并展示，日期及分值可能仅见于其中一版。Ⅱ卷及加试仅列附卷分值，合卷时长见核对栏。</p>
 <section><input type="search" aria-label="关键词" placeholder="查卷号、日期、轮次或题名"><button>重置</button><output aria-live="polite"></output></section>
 <div><table><thead><tr><th>毕业届<th>学期<th>学校<th>科目<th>轮次及卷别<th>卷面日期<th>满分<th>分钟<th>卷首核对<th>来源</tr></thead>
-<tbody><tr><td>2026</td><td>高一上</td><td>一零一中</td><td>化学</td><td>期中</td><td>—</td><td>100</td><td>90</td><td>转载卷首，19题10页，Ⅰ卷选择42分</td><td><a href="https://www.jingtiyou.cn/doc/16189/" title="2023北京一零一中高一（上）期中化学（教师版）.pdf">16189</a></td></tr>
+<tbody></tbody></table></div>
+<template id="archive"><table><tbody><tr><td>2026</td><td>高一上</td><td>一零一中</td><td>化学</td><td>期中</td><td>—</td><td>100</td><td>90</td><td>转载卷首，19题10页，Ⅰ卷选择42分</td><td><a href="https://www.jingtiyou.cn/doc/16189/" title="2023北京一零一中高一（上）期中化学（教师版）.pdf">16189</a></td></tr>
 <tr><td>2026</td><td>高一上</td><td>一零一中</td><td>化学</td><td>统练三</td><td>2023-11-22</td><td>100</td><td>70</td><td>日期据17026，20题6页，选择72分</td><td><a href="https://www.jingtiyou.cn/doc/17026/" title="2023北京一零一中高一（上）统练三化学.pdf">17026</a> <a href="https://www.jingtiyou.cn/doc/17027/" title="2023北京一零一中高一（上）统练三化学（教师版）.pdf">17027</a></td></tr>
 <tr><td>2026</td><td>高一上</td><td>一零一中</td><td>化学</td><td>统练四</td><td>2023-12-07</td><td>100</td><td>90</td><td>日期据17028，28题10页，选择42分</td><td><a href="https://www.jingtiyou.cn/doc/17028/" title="2023北京一零一中高一（上）统练四化学.pdf">17028</a> <a href="https://www.jingtiyou.cn/doc/17029/" title="2023北京一零一中高一（上）统练四化学（教师版）.pdf">17029</a></td></tr>
 <tr><td>2026</td><td>高一上</td><td>一零一中</td><td>数学</td><td>期中</td><td>—</td><td>—</td><td>—</td><td>编号9297，选择10题，首题集合交集</td><td><a href="https://www.jingtiyou.cn/doc/16283/" title="2023北京一零一中高一（上）期中数学（教师版）.pdf">16283</a></td></tr>
@@ -444,30 +448,71 @@ td:nth-child(9){min-width:18em}tr:hover{background:#edf6f6}output{font-weight:bo
 <tr><td>2024</td><td>高三下</td><td>人大附中</td><td>生物</td><td>适应性练习</td><td>2024-05</td><td>100</td><td>90</td><td>校名仅据题名，21题，选择15题30分</td><td><a href="https://www.jingtiyou.cn/doc/27531/" title="2024北京人大附中高三三模生物.pdf">27531</a></td></tr>
 <tr><td>2024</td><td>高三下</td><td>人大附中</td><td>英语</td><td>寒假自主复习检测</td><td>2024-02</td><td>100</td><td>90</td><td>9页，知识运用30分，转载称开学考</td><td><a href="https://www.jingtiyou.cn/doc/28308/" title="2024北京人大附中高三（下）开学考英语.pdf">28308</a> <a href="https://www.jingtiyou.cn/doc/28309/" title="2024北京人大附中高三（下）开学考英语（教师版）(1).pdf">28309</a> <a href="https://www.jingtiyou.cn/doc/28310/" title="2024北京人大附中高三（下）开学考英语（教师版）.pdf">28310</a></td></tr>
 <tr><td>2024</td><td>高三下</td><td>人大附中</td><td>英语</td><td>考前适应性训练</td><td>2024-05</td><td>100</td><td>90</td><td>8页，知识运用30分</td><td><a href="https://www.jingtiyou.cn/doc/27535/" title="2024北京人大附中高三三模英语.pdf">27535</a></td></tr>
-<tr><td>2024</td><td>高三下</td><td>人大附中</td><td>语文</td><td>热身练习</td><td>—</td><td>—</td><td>—</td><td>转载卷首，第一大题7小题18分，材料涉及遗传病</td><td><a href="https://www.jingtiyou.cn/doc/27544/" title="2024北京人大附中高三考前热身语文.pdf">27544</a> <a href="https://www.jingtiyou.cn/doc/27545/" title="2024北京人大附中高三考前热身语文（教师版）.pdf">27545</a></td></tr></tbody></table></div>
+<tr><td>2024</td><td>高三下</td><td>人大附中</td><td>语文</td><td>热身练习</td><td>—</td><td>—</td><td>—</td><td>转载卷首，第一大题7小题18分，材料涉及遗传病</td><td><a href="https://www.jingtiyou.cn/doc/27544/" title="2024北京人大附中高三考前热身语文.pdf">27544</a> <a href="https://www.jingtiyou.cn/doc/27545/" title="2024北京人大附中高三考前热身语文（教师版）.pdf">27545</a></td></tr></tbody></table></template>
 <script>
-const rows = [...document.querySelectorAll('tbody tr')]
+// Both archives are self-contained so they can be opened from disk.
+function createPager(table, draw) {
+  const panel = table.parentNode;
+  const nav = document.createElement('nav');
+  nav.setAttribute('aria-label', '结果分页');
+  nav.innerHTML = '<select aria-label="每页条数"><option value="30">每页 30 条</option><option value="60">每页 60 条</option><option value="0">显示全部</option></select>' +
+    '<button type="button">上一页</button><select aria-label="跳到第几页"></select><button type="button">下一页</button>';
+  panel.before(nav);
+  const [size, prev, page, next] = nav.children;
+  let results = [];
+  function paint() {
+    const n = Number(page.value);
+    const step = Number(size.value) || results.length;
+    prev.disabled = n === 0;
+    next.disabled = n + 1 >= page.length;
+    page.disabled = page.length === 1;
+    draw(results.slice(n * step, (n + 1) * step));
+    panel.scrollTop = 0;
+  }
+  function reset() {
+    const count = Math.ceil(results.length / (Number(size.value) || 1));
+    const pages = Number(size.value) ? Math.max(1, count) : 1;
+    if (page.length !== pages) {
+      page.replaceChildren();
+      for (let i = 0; i < pages; i++) page.add(new Option((i + 1) + ' / ' + pages + ' 页', i));
+    }
+    page.selectedIndex = 0;
+    paint();
+  }
+  prev.onclick = () => { page.selectedIndex--; paint(); };
+  next.onclick = () => { page.selectedIndex++; paint(); };
+  page.onchange = paint;
+  size.onchange = reset;
+  return rows => { results = rows; reset(); };
+}
+
+const body = document.querySelector('tbody')
+const paginate = createPager(body.closest('table'), items => body.replaceChildren(...items.map(item=>item.row)))
+const rows = [...document.querySelector('#archive').content.querySelectorAll('tr')].map(row=>{
+  const titles = Array.from(row.querySelectorAll('a[title]'), a=>a.title)
+  return {row, fields: Array.from(row.cells, cell=>cell.textContent), text:[row.textContent,...titles], count:titles.length}
+})
 const input = document.querySelector('input')
 const filters = ['毕业届','学期','学校','科目'].map((name,i)=>{
   const select = document.createElement('select')
   select.setAttribute('aria-label',name)
   select.add(new Option('全部'+name,''))
-  for (const v of new Set(rows.map(r=>r.cells[i].textContent))) select.add(new Option(v,v))
+  for (const v of new Set(rows.map(r=>r.fields[i]))) select.add(new Option(v,v))
   input.before(select)
   select.onchange = show
   return select
 })
 function show(){
-  let n=0, links=0
-  for (const row of rows){
-    row.hidden = filters.some((s,i)=>s.value && s.value!==row.cells[i].textContent) ||
-                 ![row.textContent, ...Array.from(row.querySelectorAll('a[title]'), a=>a.title)]
-                   .some(text=>text.includes(input.value.trim()))
-    if(!row.hidden){n++; links+=row.querySelectorAll('a[title]').length}
-  }
-  document.querySelector('output').value = n+' 份卷首 · '+links+' 条卷首来源'
+  const term = input.value.trim()
+  const values = filters.map(s=>s.value)
+  const results = rows.filter(r=>values.every((v,i)=>!v || v===r.fields[i]) &&
+                             (!term || r.text.some(t=>t.includes(term))))
+  const links = results.reduce((sum,r)=>sum+r.count,0)
+  document.querySelector('output').value = results.length+' 份卷首 · '+links+' 条卷首来源'
+  paginate(results)
 }
-input.oninput = show
+input.oninput = e=>{if(!e.isComposing)show()}
+input.oncompositionend = show
 document.querySelector('button').onclick = ()=>{
   for(const s of filters) s.value=''
   input.value=''
