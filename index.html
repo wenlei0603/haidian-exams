@@ -141,13 +141,16 @@ function showPages(cell,[url,pages,answers,note,restart,lastLabel,choices],row){
  const scan=scanPages[row[0]+'|'+row[4]];
  const paired=!answers.length && scan?.paired_pdf===url;
  const district=row[0]==='27-4-一零一中-期末' && row[4]==='化学' ? pdfPages['27-4-海淀区-期末|化学'] : null;
+ const drill=row[4]==='化学' && chemistryDrills.get(row[0]);
+ const solved=drill && drill[2];
  const status=answers.includes(null)?'部分答案待补':answers.length?'含参考答案':
-   paired?'另附教师版解析':district?'海淀样题对照与自解':'仅试题';
+   paired?'另附教师版解析':district?'海淀样题对照与自解':solved?'附逐题自解':'仅试题';
  add(box,'summary','逐题定位 · '+label+' 题 · '+status);
  box.addEventListener('toggle',()=>{
    add(box,'small','按 PDF 起页定位，跨页请往后翻。'+(answers.length?'参考答案未逐题验算。':''));
    if(note)add(box,'b',note);
    if(district)add(box,'small','海淀版第3、4题与本版题号互换，第15题内容不同。下列海淀答案仅供对照，校方评分稿待补。');
+   if(solved)add(box,'small','按附件题面独立推导，未核校方评分稿。');
    if(paired)add(box,'small','PDF 仅含试题。解析链接打开另一版教师用卷，选项有差异时已标注。');
    if(Object.keys(choices).length)add(box,'small','选项字母抄自本版参考答案。');
    pages.forEach((page,i)=>{
@@ -181,6 +184,10 @@ function showPages(cell,[url,pages,answers,note,restart,lastLabel,choices],row){
      }
      if(poem && i===24)add(line,'small','自解 D。两首诗都写客居异乡时的思归之情，属羁旅诗。');
      if(poem && i===25)add(line,'small','自解 D。杜诗中“万重心事”“客愁长”直写愁绪，不宜概括为清新质朴。');
+     if(solved){
+       const label=solved[i]?'自解 '+solved[i]:'分问自解';
+       add(line,'a',label).href=chemistryArticle+drill[0]+'-'+(i+1);
+     }
      if(district){
        if(i===14){
          add(line,'a','Cu-HAB 与 Mo-HAB 自解').href=julySamples+'#chemistry';
@@ -340,7 +347,10 @@ const reviewSections = new Map([
  ['27-5-人大附中-期中查漏补缺练习·数学', ['midterm',8]]
 ]);
 const rdfPhysics = document.querySelector('a[href^="rdf-physics."]').href;
+const chemistryArticle = document.querySelector('a[href^="chemistry-drills."]').href;
 const chemistryDrills = new Map([
+ ['27-3-人大附中-反应热练习·化学',['#heat','反应热与速率 11 题自解','DBBCCDCD']],
+ ['27-3-人大附中-练习二·化学',['#cell','练习二 16 题自解','DADCCDDDBCDB']],
  ['27-2-人大附中-4月月考',['#timed','限时练习前10题自解']],
  ['27-3-人大附中-1月练习·化学',['#winter','前11题自解（第8题分版核对）']],
  ['27-4-人大附中-练习一·化学',['#spring','练习1前12题自解']],
@@ -397,8 +407,7 @@ function addSolution(cell, row){
  }
  if(row[4]==='化学' && chemistryDrills.has(row[0])){
    const [anchor,label] = chemistryDrills.get(row[0]);
-   const url = document.querySelector('a[href^="chemistry-drills."]').href;
-   add(cell,'a',label).href=url+anchor;
+   add(cell,'a',label).href=chemistryArticle+anchor;
    return;
  }
  if(row[4]==='物理' && ['27-4-人大附中-3月月考','27-4-人大附中-期中'].includes(row[0])){
