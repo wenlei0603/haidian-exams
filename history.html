@@ -569,13 +569,19 @@ function createPager(table, draw) {
   panel.before(nav);
   const [size, prev, page, next] = nav.children;
   let results = [];
+  let visible = null;
   function paint() {
     const n = Number(page.value);
     const step = Number(size.value) || results.length;
     prev.disabled = n === 0;
     next.disabled = n + 1 >= page.length;
     page.disabled = page.length === 1;
-    draw(results.slice(n * step, (n + 1) * step));
+    const slice = results.slice(n * step, (n + 1) * step);
+    // Filtering preserves record identities. Keep expanded details when the page is unchanged.
+    if (!visible || slice.length !== visible.length || slice.some((row, i) => row !== visible[i])) {
+      draw(slice);
+      visible = slice;
+    }
     panel.scrollTop = 0;
   }
   function reset() {
