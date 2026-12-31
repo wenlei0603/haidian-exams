@@ -657,9 +657,9 @@ const lookup = document.getElementById('lookup')
 input.before(lookup)
 lookup.onchange = show
 function show(){
-  const term = input.value.trim()
+  const term = input.value.trim(), selectedMode = lookup.value
   const values = filters.map(s=>s.value)
-  const results = rows.filter(r=>(!lookup.value || lookup.value===r.mode) && values.every((v,i)=>!v || v===r.fields[i]) &&
+  const results = rows.filter(r=>(!selectedMode || selectedMode===r.mode) && values.every((v,i)=>!v || v===r.fields[i]) &&
                              (!term || r.text.some(t=>t.includes(term))))
   const links = results.reduce((sum,r)=>sum+r.count,0)
   document.querySelector('output').value = results.length+' 份卷首 · '+links+' 条卷首来源'
